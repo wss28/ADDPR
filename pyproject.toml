@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "addpr"
+version = "0.1.0"
+description = "Rank-invariant hierarchical neighborhood anomaly detection built on HYDRA"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scikit-learn>=1.1"]
+
+[project.optional-dependencies]
+ann = ["hnswlib", "pynndescent"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["addpr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
